@@ -2,7 +2,7 @@
 
 Here is the official fiddle for the current version:
 
-http://jsfiddle.net/zba6mjwx/
+http://jsfiddle.net/jocxyqmt/
 
 #### Questions and Answers
 * [[What are the browser requirements of JSModeler?]]
