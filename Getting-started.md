@@ -52,3 +52,87 @@ The function returns an array of THREE.Mesh objects, which we can use in our vie
 ```
 viewer.AddMeshes (meshes);
 ```
+
+### Using materials
+
+The above body converted with the default material color. In JSModeler we can define materials, and use them in the Body. For example, create a body with two polygons.
+
+```
+var body = new JSM.Body ();
+
+body.AddVertex (new JSM.BodyVertex (new JSM.Coord (0.0, 0.0, 0.0)));
+body.AddVertex (new JSM.BodyVertex (new JSM.Coord (1.0, 0.0, 0.0)));
+body.AddVertex (new JSM.BodyVertex (new JSM.Coord (1.0, 0.0, 1.0)));
+body.AddVertex (new JSM.BodyVertex (new JSM.Coord (0.0, 0.0, 1.0)));
+body.AddVertex (new JSM.BodyVertex (new JSM.Coord (0.0, 1.0, 0.0)));
+body.AddVertex (new JSM.BodyVertex (new JSM.Coord (0.0, 1.0, 1.0)));
+
+body.AddPolygon (new JSM.BodyPolygon ([0, 1, 2, 3]));
+body.AddPolygon (new JSM.BodyPolygon ([0, 3, 5, 4]));
+
+var meshes = JSM.ConvertBodyToThreeMeshes (body);
+```
+
+This model generated with the default material. If we would like to use uniqe materials, we need to define a Material object, and add some Materials. If we have materials, we need to set the material of polygons. 
+
+```
+var materials = new JSM.Materials ();
+materials.AddMaterial (new JSM.Material ({ambient : 0xcc0000, diffuse : 0xcc0000}));
+materials.AddMaterial (new JSM.Material ({ambient : 0x0000cc, diffuse : 0x0000cc}));
+
+body.GetPolygon (0).SetMaterialIndex (0);
+body.GetPolygon (1).SetMaterialIndex (1);
+```
+
+The above example creates two materials. In the material definition it sets the ambient and diffuse colors of the material. If we have materials, we need to modify the conversion. 
+
+```
+var meshes = JSM.ConvertBodyToThreeMeshes (body, materials);
+```
+
+### Using smooth surfaces
+
+If we would like to use smooth surfaces, we need to set curve groups. The body does not set curve groups by default, so during the conversion every polygon has its own normal vector. For example, create a body with two polygons next to each other. 
+
+This model generated without curve groups, so it seems a hard edge between the two polygons. If we would like to make this surface smooth, we need to set the polygons curve group to the same value. 
+
+```
+body.GetPolygon (0).SetCurveGroup (0);
+body.GetPolygon (1).SetCurveGroup (0);
+```
+
+### Using generator functions
+
+JSModeler contains fenerator functions, which can generate complex models from a few parameters. All of the generator functions return a Body with the default material. For example, generate a cuboid with unit edge length. Most of the generators generate the body in the origo. 
+
+```
+var body = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
+```
+
+### Using transformations
+
+If we would like to transform the created body, we need to create a transformation object, and apply it to the body. For example, create two cuboid, and translate one of them. 
+
+```
+var body1 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
+var body2 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
+
+var transformation = JSM.TranslationTransformation (new JSM.Coord (1.5, 0.0, 0.0));
+body2.Transform (transformation);
+```
+
+We can combine transformations. For example, translate and then rotate one of the bodies. 
+
+```
+var body1 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
+var body2 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
+
+var addition = JSM.TranslationTransformation (new JSM.Coord (1.5, 0.0, 0.0));
+var rotation = JSM.RotationXTransformation (45.0 * JSM.DegRad);
+
+var transformation = new JSM.Transformation ();
+transformation.Append (addition);
+transformation.Append (rotation);
+
+body2.Transform (transformation);
+```
