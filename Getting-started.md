@@ -149,7 +149,9 @@ We can combine transformations. For example, translate and then rotate one of th
 var body1 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
 var body2 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
 
-var addition = JSM.TranslationTransformation (new JSM.Coord (1.5, 0.0, 0.0));
+var addition = JSM.TranslationTransformation (
+    new JSM.Coord (1.5, 0.0, 0.0)
+);
 var rotation = JSM.RotationXTransformation (45.0 * JSM.DegRad);
 
 var transformation = new JSM.Transformation ();
