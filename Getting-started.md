@@ -53,6 +53,8 @@ The function returns an array of THREE.Mesh objects, which we can use in our vie
 viewer.AddMeshes (meshes);
 ```
 
+[![Live Demo](http://kovacsv.github.io/JSModeler/documentation/tutorial/images/demo01.png)](http://kovacsv.github.io/JSModeler/documentation/tutorial/demo.html#1)
+
 ### Using materials
 
 The above body converted with the default material color. In JSModeler we can define materials, and use them in the Body. For example, create a body with two polygons.
@@ -73,6 +75,8 @@ body.AddPolygon (new JSM.BodyPolygon ([0, 3, 5, 4]));
 var meshes = JSM.ConvertBodyToThreeMeshes (body);
 ```
 
+[![Live Demo](http://kovacsv.github.io/JSModeler/documentation/tutorial/images/demo02.png)](http://kovacsv.github.io/JSModeler/documentation/tutorial/demo.html#2)
+
 This model generated with the default material. If we would like to use uniqe materials, we need to define a Material object, and add some Materials. If we have materials, we need to set the material of polygons. 
 
 ```
@@ -90,9 +94,13 @@ The above example creates two materials. In the material definition it sets the 
 var meshes = JSM.ConvertBodyToThreeMeshes (body, materials);
 ```
 
+[![Live Demo](http://kovacsv.github.io/JSModeler/documentation/tutorial/images/demo03.png)](http://kovacsv.github.io/JSModeler/documentation/tutorial/demo.html#3)
+
 ### Using smooth surfaces
 
 If we would like to use smooth surfaces, we need to set curve groups. The body does not set curve groups by default, so during the conversion every polygon has its own normal vector. For example, create a body with two polygons next to each other. 
+
+[![Live Demo](http://kovacsv.github.io/JSModeler/documentation/tutorial/images/demo04.png)](http://kovacsv.github.io/JSModeler/documentation/tutorial/demo.html#4)
 
 This model generated without curve groups, so it seems a hard edge between the two polygons. If we would like to make this surface smooth, we need to set the polygons curve group to the same value. 
 
@@ -101,6 +109,8 @@ body.GetPolygon (0).SetCurveGroup (0);
 body.GetPolygon (1).SetCurveGroup (0);
 ```
 
+[![Live Demo](http://kovacsv.github.io/JSModeler/documentation/tutorial/images/demo05.png)](http://kovacsv.github.io/JSModeler/documentation/tutorial/demo.html#5)
+
 ### Using generator functions
 
 JSModeler contains fenerator functions, which can generate complex models from a few parameters. All of the generator functions return a Body with the default material. For example, generate a cuboid with unit edge length. Most of the generators generate the body in the origo. 
@@ -108,6 +118,8 @@ JSModeler contains fenerator functions, which can generate complex models from a
 ```
 var body = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
 ```
+
+[![Live Demo](http://kovacsv.github.io/JSModeler/documentation/tutorial/images/demo06.png)](http://kovacsv.github.io/JSModeler/documentation/tutorial/demo.html#6)
 
 ### Using transformations
 
@@ -120,6 +132,8 @@ var body2 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
 var transformation = JSM.TranslationTransformation (new JSM.Coord (1.5, 0.0, 0.0));
 body2.Transform (transformation);
 ```
+
+[![Live Demo](http://kovacsv.github.io/JSModeler/documentation/tutorial/images/demo07.png)](http://kovacsv.github.io/JSModeler/documentation/tutorial/demo.html#7)
 
 We can combine transformations. For example, translate and then rotate one of the bodies. 
 
@@ -136,3 +150,5 @@ transformation.Append (rotation);
 
 body2.Transform (transformation);
 ```
+
+[![Live Demo](http://kovacsv.github.io/JSModeler/documentation/tutorial/images/demo08.png)](http://kovacsv.github.io/JSModeler/documentation/tutorial/demo.html#8)
