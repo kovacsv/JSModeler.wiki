@@ -81,8 +81,14 @@ This model generated with the default material. If we would like to use uniqe ma
 
 ```
 var materials = new JSM.Materials ();
-materials.AddMaterial (new JSM.Material ({ambient : 0xcc0000, diffuse : 0xcc0000}));
-materials.AddMaterial (new JSM.Material ({ambient : 0x0000cc, diffuse : 0x0000cc}));
+materials.AddMaterial (new JSM.Material ({
+    ambient : 0xcc0000,
+    diffuse : 0xcc0000
+}));
+materials.AddMaterial (new JSM.Material ({
+    ambient : 0x0000cc,
+    diffuse : 0x0000cc
+}));
 
 body.GetPolygon (0).SetMaterialIndex (0);
 body.GetPolygon (1).SetMaterialIndex (1);
@@ -129,7 +135,9 @@ If we would like to transform the created body, we need to create a transformati
 var body1 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
 var body2 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
 
-var transformation = JSM.TranslationTransformation (new JSM.Coord (1.5, 0.0, 0.0));
+var transformation = JSM.TranslationTransformation (
+    new JSM.Coord (1.5, 0.0, 0.0)
+);
 body2.Transform (transformation);
 ```
 
