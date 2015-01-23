@@ -11,7 +11,25 @@ http://jsfiddle.net/jocxyqmt/
 * [JSModeler Reference Manual](http://kovacsv.github.io/JSModeler/documentation/jsmdoc/index.html) shows the reference manual for the framework.
 * [[SVG To 3D]] shows instructions on how to use SVG to 3D functionality.
 
+#### Main capabilities
+* Simple 3D model building manually or with generator functions.
+ * We can define our model with adding vertices and polygons manually.
+ * We can use built-in generator functions to create basic shapes.
+* Various import/export formats:
+ * Import 3DS, OBJ and STL file format.
+ * Export to OBJ and STL file format.
+* Automatic conversion of SVG files to 3D models.
+* Miscellaneous 2D and 3D geometry functions.
+ * Polygon triangulation for 2D and 3D polygons.
+ * Convex hull calculation for 2D and 3D point sets.
+ * Catmull-Clark subdivision for 3D bodies.
+* Built-in Three.js based model viewer with rotation, pan and zoom functionality.
+ * Automatic conversion to Three.js geometry format.
+ * Convex and concave polygons are automatically triangulated during the conversion.
+ * Vertex normals automatically calculated for the curved polygons.
+
 #### Example applications
+
 * [JSModeler Generator Demonstration](http://kovacsv.github.com/JSModeler/documentation/demo/demonstration.html) is a page which contains examples for generator functions.
 * [JSModeler Generator Demonstration (old version)](http://kovacsv.github.com/JSModeler/documentation/olddemo/demonstration.html) is a page which contains examples for generator functions.
 * [JSModeler Triangulation Demonstration](http://kovacsv.github.com/JSModeler/documentation/olddemo/triangulation.html) is a page which demonstrates the built-in triangulation algorithm.
