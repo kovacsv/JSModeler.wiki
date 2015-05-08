@@ -3,10 +3,12 @@
 To use JSModeler we need to include the following files in our HTML documents:
 * [Three.js](https://github.com/mrdoob/three.js) framework to visualize models. We only need this file, if we would like to view our objects with the built-in viewer, or any other Three.js based viewer.
 * [JSModeler](https://github.com/kovacsv/JSModeler) framework to create models.
+* JSModeler Three.js viewer to visualize created models.
 
 ```
 <script type="text/javascript" src="three.min.js"></script>
 <script type="text/javascript" src="jsmodeler.js"></script>
+<script type="text/javascript" src="jsmodeler.viewer.js"></script>
 ```
  
 ### Initialize the viewer
