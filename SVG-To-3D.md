@@ -16,6 +16,7 @@ Include headers.
 ```
 <script type="text/javascript" src="three.min.js"></script>
 <script type="text/javascript" src="jsmodeler.js"></script>
+<script type="text/javascript" src="jsmodeler.viewer.js"></script>
 ```
 
 Add an id to your SVG object.
