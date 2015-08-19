@@ -36,6 +36,7 @@ http://jsfiddle.net/9adwyy4n/
 * Automatic conversion of SVG files to 3D models.
 * Miscellaneous 2D and 3D geometry functions.
  * Polygon triangulation for 2D and 3D polygons.
+ * Miscellaneous 2D and 3D polygon operations.
  * Convex hull calculation for 2D and 3D point sets.
  * Catmull-Clark subdivision for 3D bodies.
 * Built-in Three.js based model viewer with rotation, pan and zoom functionality.
