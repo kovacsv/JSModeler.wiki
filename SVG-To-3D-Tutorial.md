@@ -13,7 +13,7 @@ The conversion currently works only with inline SVG objects. If you would like t
 
 Include headers. Unfortunately Chrome removed SvgPathSegList API, so you have to include this polyfill if you would like to make it work in Chrome: [https://github.com/progers/pathseg](https://github.com/progers/pathseg).
 
-```
+```html
 <script type="text/javascript" src="pathseg.js"></script>
 <script type="text/javascript" src="three.min.js"></script>
 <script type="text/javascript" src="jsmodeler.js"></script>
@@ -22,19 +22,19 @@ Include headers. Unfortunately Chrome removed SvgPathSegList API, so you have to
 
 Add an id to your SVG object.
 
-```
+```html
 <svg id="svgid" ...
 ```
 
 Place a canvas where you would like to show your model.
 
-```
+```html
 <canvas id="svgcanvas" width="300" height="300"></canvas>
 ```
 
 Add this code to window.onload event:
 
-```
+```javascript
 var viewerSettings = {
 	cameraEyePosition : [-3, -2, 1.0],
 	cameraCenterPosition : [0.0, 0.0, 0.0],
