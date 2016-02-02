@@ -11,7 +11,7 @@ To use JSModeler we need to include the following files in our HTML documents:
  * This implements the connection between Three.js and JSModeler.
  * It contains the model conversion and a built-in viewer.
 
-```
+```html
 <script type="text/javascript" src="three.min.js"></script>
 <script type="text/javascript" src="jsmodeler.js"></script>
 <script type="text/javascript" src="jsmodeler.viewer.js"></script>
@@ -21,7 +21,7 @@ To use JSModeler we need to include the following files in our HTML documents:
 
 JSModeler contains a built-in viewer to show models. The viewer needs the Three.js framework, and we can initialize it for an existing canvas in the onload event of the page. If we have a canvas with an id "example", we can use the following code to initialize the viewer. 
 
-```
+```javascript
 var viewerSettings = {
 	cameraEyePosition : [-2.0, -1.5, 1.0],
 	cameraCenterPosition : [0.0, 0.0, 0.0],
@@ -38,7 +38,7 @@ viewer.Draw ();
 
 The below example shows how to create a Body object and add some vertices and polygons manually. 
 
-```
+```javascript
 var body = new JSM.Body ();
 
 body.AddVertex (new JSM.BodyVertex (new JSM.Coord (0.0, 0.0, 0.0)));
@@ -51,13 +51,13 @@ body.AddPolygon (new JSM.BodyPolygon ([0, 1, 2, 3]));
 
 The above code adds 4 vertices to a body, and then adds a polygon from these vertices. If we would like to use this body in a Three.js based viewer, we can convert it with the below function.
 
-```
+```javascript
 var meshes = JSM.ConvertBodyToThreeMeshes (body);
 ```
 
 The function returns an array of THREE.Mesh objects, which we can use in our viewer. To show the body in the built-in viewer, we can use the following code. 
 
-```
+```javascript
 viewer.AddMeshes (meshes);
 ```
 
@@ -67,7 +67,7 @@ viewer.AddMeshes (meshes);
 
 The above body converted with the default material color. In JSModeler we can define materials, and use them in the Body. For example, create a body with two polygons.
 
-```
+```javascript
 var body = new JSM.Body ();
 
 body.AddVertex (new JSM.BodyVertex (new JSM.Coord (0.0, 0.0, 0.0)));
@@ -87,7 +87,7 @@ var meshes = JSM.ConvertBodyToThreeMeshes (body);
 
 This model generated with the default material. If we would like to use uniqe materials, we need to define a Material object, and add some Materials. If we have materials, we need to set the material of polygons. 
 
-```
+```javascript
 var materials = new JSM.Materials ();
 materials.AddMaterial (new JSM.Material ({
     ambient : 0xcc0000,
@@ -104,7 +104,7 @@ body.GetPolygon (1).SetMaterialIndex (1);
 
 The above example creates two materials. In the material definition it sets the ambient and diffuse colors of the material. If we have materials, we need to modify the conversion. 
 
-```
+```javascript
 var meshes = JSM.ConvertBodyToThreeMeshes (body, materials);
 ```
 
@@ -118,7 +118,7 @@ If we would like to use smooth surfaces, we need to set curve groups. The body d
 
 This model generated without curve groups, so it seems a hard edge between the two polygons. If we would like to make this surface smooth, we need to set the polygons curve group to the same value. 
 
-```
+```javascript
 body.GetPolygon (0).SetCurveGroup (0);
 body.GetPolygon (1).SetCurveGroup (0);
 ```
@@ -129,7 +129,7 @@ body.GetPolygon (1).SetCurveGroup (0);
 
 JSModeler contains fenerator functions, which can generate complex models from a few parameters. All of the generator functions return a Body with the default material. For example, generate a cuboid with unit edge length. Most of the generators generate the body in the origo. 
 
-```
+```javascript
 var body = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
 ```
 
@@ -139,7 +139,7 @@ var body = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
 
 If we would like to transform the created body, we need to create a transformation object, and apply it to the body. For example, create two cuboid, and translate one of them. 
 
-```
+```javascript
 var body1 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
 var body2 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
 
@@ -153,7 +153,7 @@ body2.Transform (transformation);
 
 We can combine transformations. For example, translate and then rotate one of the bodies. 
 
-```
+```javascript
 var body1 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
 var body2 = new JSM.GenerateCuboid (1.0, 1.0, 1.0);
 
