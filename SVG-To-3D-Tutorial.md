@@ -15,9 +15,10 @@ Include headers. Unfortunately Chrome removed SvgPathSegList API, so you have to
 
 ```html
 <script type="text/javascript" src="pathseg.js"></script>
-<script type="text/javascript" src="three.min.js"></script>
 <script type="text/javascript" src="jsmodeler.js"></script>
-<script type="text/javascript" src="jsmodeler.viewer.js"></script>
+<script type="text/javascript" src="jsmodeler.ext.svgtomodel.js"></script>
+<script type="text/javascript" src="three.min.js"></script>
+<script type="text/javascript" src="jsmodeler.ext.three.js"></script>
 ```
 
 Add an id to your SVG object.
