@@ -7,9 +7,9 @@ http://jsfiddle.net/9adwyy4n/
 #### Documentation
 
 * [[JSModeler Tutorial]] shows instructions and examples on how to use the framework.
+* [[SVG To 3D Tutorial]] shows instructions on how to use SVG to 3D functionality.
 * [JSModeler Minimal](http://kovacsv.github.io/JSModeler/documentation/tutorial/minimal.html) is a minimalist example on using the framework.
 * [JSModeler Reference Manual](http://kovacsv.github.io/JSModeler/documentation/jsmdoc/index.html) shows the reference manual for the framework.
-* [[SVG To 3D]] shows instructions on how to use SVG to 3D functionality.
 
 #### Example applications
 
