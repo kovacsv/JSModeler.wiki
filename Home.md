@@ -2,7 +2,7 @@
 
 Here is the official fiddle for the current version:
 
-http://jsfiddle.net/9adwyy4n/
+http://jsfiddle.net/9adwyy4n/25/
 
 #### Documentation
 
