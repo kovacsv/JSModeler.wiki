@@ -11,9 +11,10 @@ The conversion currently works only with inline SVG objects. If you would like t
 
 ### Create the 3D model
 
-Include headers.
+Include headers. Unfortunately Chrome removed SvgPathSegList API, so you have to include this polyfill if you would like to make it work in Chrome: [https://github.com/progers/pathseg](https://github.com/progers/pathseg).
 
 ```
+<script type="text/javascript" src="pathseg.js"></script>
 <script type="text/javascript" src="three.min.js"></script>
 <script type="text/javascript" src="jsmodeler.js"></script>
 <script type="text/javascript" src="jsmodeler.viewer.js"></script>
