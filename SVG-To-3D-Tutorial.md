@@ -1,3 +1,7 @@
+### Live demo
+
+[Here is the result of this tutorial](http://kovacsv.github.io/JSModeler/documentation/tutorial/svgto3d.html)
+
 ### Create a correct SVG file
 
 To create a correct SVG file you should use an SVG editor software (I used [Inkscape](http://inkscape.org/)). The SVG file should have the following properties:
