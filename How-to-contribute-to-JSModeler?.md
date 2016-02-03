@@ -5,5 +5,5 @@
  * `npm install -g sutest`
  * `sutest test/unittest/jsmodelertest.js`
 * Make sure the library builds successfully.
- * `python tools/publish.py`
+ * `python tools/build.py`
 
