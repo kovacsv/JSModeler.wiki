@@ -15,7 +15,6 @@ http://jsfiddle.net/9adwyy4n/25/
 
 * [JSModeler Generator Demonstration](http://kovacsv.github.com/JSModeler/documentation/demo/demonstration.html) is a page which contains examples for generator functions.
 * [JSModeler Generator Demonstration (old version)](http://kovacsv.github.com/JSModeler/documentation/olddemo/demonstration.html) is a page which contains examples for generator functions.
-* [JSModeler Triangulation Demonstration](http://kovacsv.github.com/JSModeler/documentation/olddemo/triangulation.html) is a page which demonstrates the built-in triangulation algorithm.
 * [Lego Builder](http://kovacsv.github.com/JSModeler/documentation/examples/legobuilder.html) is an interactive lego builder application.
 * [3D Tic-Tac-Toe](http://kovacsv.github.com/JSModeler/documentation/examples/tictactoe.html) is a Tic-Tac-Toe game with 3D interface.
 * [Robotic Arm](http://kovacsv.github.com/JSModeler/documentation/examples/robot/robot.html) is a realtime robotic arm simulator.
